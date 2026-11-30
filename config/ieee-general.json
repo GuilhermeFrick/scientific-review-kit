@@ -1,0 +1,21 @@
+{
+  "language": "pt-BR",
+  "review_context": "author_presubmission",
+  "venue_type": "generic",
+  "review_scope": "full-manuscript",
+  "domains": ["ai-ml", "embedded-systems"],
+  "strictness": "standard",
+  "ignore_editorial_highlights": true,
+  "reviewer_count": 3,
+  "reviewer_external_search": false,
+  "post_review_public_source_check": true,
+  "authorization_basis": "explicit_author_request",
+  "accountable_human": "manuscript_author",
+  "retention": "keep_with_author_for_this_review",
+  "manuscript_reuse": false,
+  "reviewer_emphases": {
+    "1": "Validade técnica, desenho experimental, estatística e reprodutibilidade.",
+    "2": "Originalidade, contribuição científica e adequação das alegações de segurança ao domínio do artigo.",
+    "3": "Clareza científica, coerência entre afirmações e evidências e utilidade para engenharia."
+  }
+}

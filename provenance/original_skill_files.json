@@ -1,0 +1,206 @@
+[
+  {
+    "original_path": "_shared/references/ieee-engineering-logic.md",
+    "packaged_path": "vendor/ieee-skills/skills/_shared/references/ieee-engineering-logic.md",
+    "sha256": "7d4796a39cd5e91db6b2fb105091fd885af6554b5da54111e4e80c9570374eb4",
+    "identical_to_packaged": true
+  },
+  {
+    "original_path": "_shared/references/ieee-experiment-checklist.md",
+    "packaged_path": "vendor/ieee-skills/skills/_shared/references/ieee-experiment-checklist.md",
+    "sha256": "fd09c9793b8fc568df58fb5802d8d07b93fc96abb6406d65f63e635be1bfde65",
+    "identical_to_packaged": true
+  },
+  {
+    "original_path": "_shared/references/ieee-figure-table-standards.md",
+    "packaged_path": "vendor/ieee-skills/skills/_shared/references/ieee-figure-table-standards.md",
+    "sha256": "c27973a04e2098bf29a3f1ce402796ed0e47fd80e295b3061c5856f4b070c069",
+    "identical_to_packaged": true
+  },
+  {
+    "original_path": "_shared/references/ieee-official-source-basis.md",
+    "packaged_path": "vendor/ieee-skills/skills/_shared/references/ieee-official-source-basis.md",
+    "sha256": "bbc63c515b191e8151b2e44df3672121d1121903dbd2db023c0260218af255d9",
+    "identical_to_packaged": true
+  },
+  {
+    "original_path": "_shared/references/ieee-reviewer-criteria.md",
+    "packaged_path": "vendor/ieee-skills/skills/_shared/references/ieee-reviewer-criteria.md",
+    "sha256": "a484703bdd10774906ae03ce5afd868fd63d4d1fb58279725eb6fcf6a29a04d9",
+    "identical_to_packaged": true
+  },
+  {
+    "original_path": "ieee-reviewer/SKILL.md",
+    "packaged_path": "vendor/ieee-skills/skills/ieee-reviewer/SKILL.md",
+    "sha256": "7ffaaec576e425e5db092c8c8abba69e7977c235505e0c5c99ae6482f8318359",
+    "identical_to_packaged": true
+  },
+  {
+    "original_path": "ieee-reviewer/manifest.yaml",
+    "packaged_path": "vendor/ieee-skills/skills/ieee-reviewer/manifest.yaml",
+    "sha256": "121b0aed150ea81738af4dc78169c099a2036028ccc9175ce2d83288dcf1f2f4",
+    "identical_to_packaged": true
+  },
+  {
+    "original_path": "ieee-reviewer/static/core/output-format.md",
+    "packaged_path": "vendor/ieee-skills/skills/ieee-reviewer/static/core/output-format.md",
+    "sha256": "b591115dbdb0902e81892ff16d3301ef254f2f7bcdf68b7a2eac190f042c852f",
+    "identical_to_packaged": true
+  },
+  {
+    "original_path": "ieee-reviewer/static/core/stance.md",
+    "packaged_path": "vendor/ieee-skills/skills/ieee-reviewer/static/core/stance.md",
+    "sha256": "5a2b5dee04c2b2b7e1d7aca41b78c73f711a0b0862e96fc68f72b09a32453eee",
+    "identical_to_packaged": true
+  },
+  {
+    "original_path": "ieee-reviewer/static/core/workflow.md",
+    "packaged_path": "vendor/ieee-skills/skills/ieee-reviewer/static/core/workflow.md",
+    "sha256": "3cbaa4ed0f2f771769bb9df589162228e2b90488e282557fb037d3a3ef5730ec",
+    "identical_to_packaged": true
+  },
+  {
+    "original_path": "ieee-reviewer/static/fragments/domain/ai-ml.md",
+    "packaged_path": "vendor/ieee-skills/skills/ieee-reviewer/static/fragments/domain/ai-ml.md",
+    "sha256": "25e8271910b71566a8b1253237e142b48ae99b8fdc81b794dedaa60dca614f16",
+    "identical_to_packaged": true
+  },
+  {
+    "original_path": "ieee-reviewer/static/fragments/domain/embedded-systems.md",
+    "packaged_path": "vendor/ieee-skills/skills/ieee-reviewer/static/fragments/domain/embedded-systems.md",
+    "sha256": "1112960974682d17726a1117e7ec7218e9c29d3cce378eeb15c8723475fddfdc",
+    "identical_to_packaged": true
+  },
+  {
+    "original_path": "ieee-reviewer/static/fragments/review_scope/full-manuscript.md",
+    "packaged_path": "vendor/ieee-skills/skills/ieee-reviewer/static/fragments/review_scope/full-manuscript.md",
+    "sha256": "7c96883de1caf63f83863e9f3bf8fb7a83e34a2339711b2b5b83428f2d20e5e7",
+    "identical_to_packaged": true
+  },
+  {
+    "original_path": "ieee-reviewer/static/fragments/strictness/standard.md",
+    "packaged_path": "vendor/ieee-skills/skills/ieee-reviewer/static/fragments/strictness/standard.md",
+    "sha256": "f3e9e3cbe82450dc08fb53483d9379b915fd300190b2ff8279e6283dc64d994c",
+    "identical_to_packaged": true
+  },
+  {
+    "original_path": "ieee-reviewer/static/fragments/venue/generic.md",
+    "packaged_path": "vendor/ieee-skills/skills/ieee-reviewer/static/fragments/venue/generic.md",
+    "sha256": "3726a65bfb0b1aae04ba587af8f8c5e6e1dce0519b72c476027e70e01d630ca6",
+    "identical_to_packaged": true
+  },
+  {
+    "original_path": "ieee-reviewer/static/gates/advancement.md",
+    "packaged_path": "vendor/ieee-skills/skills/ieee-reviewer/static/gates/advancement.md",
+    "sha256": "17997bc206f993ed30647dfa3abe4ec86e7c51f2971890f91ae9afed3afc2d91",
+    "identical_to_packaged": true
+  },
+  {
+    "original_path": "ieee-reviewer/static/gates/clarity.md",
+    "packaged_path": "vendor/ieee-skills/skills/ieee-reviewer/static/gates/clarity.md",
+    "sha256": "e15198e3a55e11d27c8a0dd0eaecc421f7acc070752dec883f9b4db78f969344",
+    "identical_to_packaged": true
+  },
+  {
+    "original_path": "ieee-reviewer/static/gates/compliance.md",
+    "packaged_path": "vendor/ieee-skills/skills/ieee-reviewer/static/gates/compliance.md",
+    "sha256": "6392402f17321f9ce0bdfea1b20bb88f6535b5e734502b480ea12387c2af6629",
+    "identical_to_packaged": true
+  },
+  {
+    "original_path": "ieee-reviewer/static/gates/data.md",
+    "packaged_path": "vendor/ieee-skills/skills/ieee-reviewer/static/gates/data.md",
+    "sha256": "b1eb22e6cf0a88e0e13957af0ea6a7cd8328f7b5211f3e0ed7c723c7b9f34b3d",
+    "identical_to_packaged": true
+  },
+  {
+    "original_path": "ieee-reviewer/static/gates/novelty.md",
+    "packaged_path": "vendor/ieee-skills/skills/ieee-reviewer/static/gates/novelty.md",
+    "sha256": "538500c96372edc1a2184dec4661472f5926b7ded40d00c5053dff01f8696ca8",
+    "identical_to_packaged": true
+  },
+  {
+    "original_path": "ieee-reviewer/static/gates/scope.md",
+    "packaged_path": "vendor/ieee-skills/skills/ieee-reviewer/static/gates/scope.md",
+    "sha256": "2a2b355536bac4ccdec957be310ee0c56390ef46e86935cfbd006a32f5e53365",
+    "identical_to_packaged": true
+  },
+  {
+    "original_path": "ieee-reviewer/static/gates/validity.md",
+    "packaged_path": "vendor/ieee-skills/skills/ieee-reviewer/static/gates/validity.md",
+    "sha256": "46b15f4d0873699fe029528d103da1d164e3fe3c271eadf40cb5f7bd352a706f",
+    "identical_to_packaged": true
+  },
+  {
+    "original_path": "nature-reviewer/SKILL.md",
+    "packaged_path": "vendor/nature-skills/skills/nature-reviewer/SKILL.md",
+    "sha256": "8ca28cc8e8bda2b5254056940d2a696dc0d3cabcd5573cdec98ffc3cbd162610",
+    "identical_to_packaged": true
+  },
+  {
+    "original_path": "nature-reviewer/references/domain-specific-review-gates.md",
+    "packaged_path": "vendor/nature-skills/skills/nature-reviewer/references/domain-specific-review-gates.md",
+    "sha256": "394caa5c36b64bf32ba4059fd9bae926e280c4cf2d915705459d858a946c67a4",
+    "identical_to_packaged": true
+  },
+  {
+    "original_path": "nature-reviewer/references/forensic-consistency-audit.md",
+    "packaged_path": "vendor/nature-skills/skills/nature-reviewer/references/forensic-consistency-audit.md",
+    "sha256": "6555c0b85d81cf4f32d5607c95485bfa4ce48ab3a95827dd7a4aeb83d7771319",
+    "identical_to_packaged": true
+  },
+  {
+    "original_path": "nature-reviewer/references/qa-checklist.md",
+    "packaged_path": "vendor/nature-skills/skills/nature-reviewer/references/qa-checklist.md",
+    "sha256": "37d7e487e6a982c0b6e9587c7d8c0acebbf435c8bd721773a125c62873a45baa",
+    "identical_to_packaged": true
+  },
+  {
+    "original_path": "nature-reviewer/references/review-axes.md",
+    "packaged_path": "vendor/nature-skills/skills/nature-reviewer/references/review-axes.md",
+    "sha256": "88eb4fec5afe162238dd380bedcba052e6f5fce2b9a67afd94b3fd483efc941f",
+    "identical_to_packaged": true
+  },
+  {
+    "original_path": "nature-reviewer/references/technical-concern-taxonomy.md",
+    "packaged_path": "vendor/nature-skills/skills/nature-reviewer/references/technical-concern-taxonomy.md",
+    "sha256": "3a4259499f3820f9a643d08eec24f3e27eefe80736d46793fa2db603fe3f8566",
+    "identical_to_packaged": true
+  },
+  {
+    "original_path": "peer-review/SKILL.md",
+    "packaged_path": "vendor/scientific-agent-skills/skills/peer-review/SKILL.md",
+    "sha256": "a042ccdc76d3399431b9a6c4cd4f98968eab964b1c14baeea4d9e73de82c7d19",
+    "identical_to_packaged": true
+  },
+  {
+    "original_path": "peer-review/assets/review_intake_template.json",
+    "packaged_path": "vendor/scientific-agent-skills/skills/peer-review/assets/review_intake_template.json",
+    "sha256": "14d7e00cdc710b8235c80faa71f4c5712c1db1a0a2d734fd4fa9807bbc960438",
+    "identical_to_packaged": true
+  },
+  {
+    "original_path": "peer-review/references/common_issues.md",
+    "packaged_path": "vendor/scientific-agent-skills/skills/peer-review/references/common_issues.md",
+    "sha256": "6a0979d6d64e07f769db8ee9ab82ad3190aebaca4294838f338f5c4b51b596f6",
+    "identical_to_packaged": true
+  },
+  {
+    "original_path": "peer-review/references/ethical_review_practice.md",
+    "packaged_path": "vendor/scientific-agent-skills/skills/peer-review/references/ethical_review_practice.md",
+    "sha256": "d61f27a471f9b42160ae303cb13df2b034085e037b5647cbc0bbf2de8435b1d7",
+    "identical_to_packaged": true
+  },
+  {
+    "original_path": "peer-review/references/statistical_reproducibility.md",
+    "packaged_path": "vendor/scientific-agent-skills/skills/peer-review/references/statistical_reproducibility.md",
+    "sha256": "aab5c13d19525fc4626a4153a90ba63231324d609e16bbf569d874c974731bd6",
+    "identical_to_packaged": true
+  },
+  {
+    "original_path": "peer-review/scripts/validate_review_intake.py",
+    "packaged_path": "vendor/scientific-agent-skills/skills/peer-review/scripts/validate_review_intake.py",
+    "sha256": "0ad9038d96a7867fa8268b70aff4f69ec1e2472b6399bbc04feb5c6fd842d5fa",
+    "identical_to_packaged": true
+  }
+]

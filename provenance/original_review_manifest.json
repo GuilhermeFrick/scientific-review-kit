@@ -1,0 +1,36 @@
+{
+  "analysis_date": "2026-11-29",
+  "package_assembled_date": "2026-11-30",
+  "manuscript_filename": "main(2).pdf",
+  "manuscript_sha256": "4357c889e243e3ed269f07d1b5f62450b041482c6eeec70f40d5af448f31191e",
+  "manuscript_pages": 19,
+  "purpose": "Author-authorized presubmission review, general IEEE criteria, Portuguese output",
+  "config": "config/ieee-general.json",
+  "editorial_highlights_ignored": true,
+  "scientific_content_evaluated": true,
+  "three_separate_contexts": true,
+  "reviewer_reports_frozen_before_comparison": true,
+  "numerical_audit_after_freeze": true,
+  "original_reviewer_sha256": {
+    "reviewer_1.md": "01edc730f5c0e5a8689d58134f3c7d50737a7bfc149625492421482f0f1a9cb7",
+    "reviewer_2.md": "f42fb619059a7876d09100c01e6bfc9639f457bf212333fa2f38b660416bf4c8",
+    "reviewer_3.md": "94e3114d90a790b831d13d34dfd66b6daaed492a0236e3629be9ad55daedfc87"
+  },
+  "original_report_sha256": {
+    "parecer_pre_submissao_someip.md": "28adbaa8c1f6afa6f8695cf834fb175264743c3e6ecc9e97374de2d528516825",
+    "parecer_pre_submissao_someip.pdf": "8ec5e71fb5cd7223e24ce5e3620b6dc467082bd1bf4b05134d75ee7dd6df4ea9"
+  },
+  "original_skill_files_manifest": "provenance/original_skill_files.json",
+  "original_skill_files_count": 34,
+  "original_skill_files_identical_to_pinned_snapshot": 34,
+  "exact_model_id": null,
+  "model_version": null,
+  "reasoning_effort": null,
+  "temperature": null,
+  "random_seed": null,
+  "model_configuration_note": "Not exposed sufficiently to reconstruct. No values inferred or invented.",
+  "original_script_usage": "Extraction and ad hoc arithmetic checks preceded this reusable coordinator. scripts/review.py was created later.",
+  "experimental_reproduction_performed": false,
+  "article_and_review_bodies_bundled": false,
+  "reproducibility_scope": "Same source skills and review procedure, not guaranteed identical text or judgments."
+}
