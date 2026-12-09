@@ -16,7 +16,7 @@ O comando `check` verifica integridade dos arquivos registrados; não atesta a q
 
 Use outro nome, por exemplo `runs/artigo-v2`. Mantenha a configuração se quiser comparar a evolução. Não forneça o parecer antigo aos três avaliadores na primeira leitura. Após o congelamento, o autor pode realizar uma comparação separada para verificar quais problemas foram resolvidos.
 
-Para mudar os domínios ou o rigor, copie `config/ieee-general.json`, altere os campos e use `--config caminho/config.json` em `prepare`. As ênfases devem ser definidas antes das leituras. O coordenador pronto suporta três avaliadores e o cenário de pré-submissão autorizada pelo autor.
+Para mudar os domínios ou o rigor, copie `config/ieee-general.json`, altere os campos e use `--config caminho/config.json` em `prepare`. As ênfases devem ser definidas antes das leituras. O coordenador suporta três ou mais avaliadores (veja `docs/MAIS-REVISORES.md`) e o cenário de pré-submissão autorizada pelo autor.
 
 ## Usar as skills separadamente
 

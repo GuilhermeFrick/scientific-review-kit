@@ -101,6 +101,96 @@ class WorkflowTests(unittest.TestCase):
         self.call("prepare", self.pdf, self.run, ok=False)
         self.assertEqual(digest, review.sha(self.run / "run.json"))
 
+    def make_config(self, count, emphases=None):
+        config = json.loads((ROOT / "config/ieee-general.json").read_text(encoding="utf-8"))
+        config["reviewer_count"] = count
+        config["reviewer_emphases"] = emphases or {
+            str(role): f"Ênfase sintética {role}." for role in range(1, count + 1)}
+        path = self.root / f"config_{count}.json"
+        path.write_text(json.dumps(config, ensure_ascii=False), encoding="utf-8")
+        return path
+
+    def test_five_reviewers_full_pipeline(self):
+        run = self.root / "run5"
+        self.call("prepare", self.pdf, run, "--config", self.make_config(5))
+        roles = (1, 2, 3, 4, 5)
+        for role in roles:
+            start = (run / f"packets/reviewer_{role}/START_HERE.md").read_text(encoding="utf-8")
+            self.assertIn(f"Ênfase sintética {role}.", start)
+        self.assertFalse((run / "packets/reviewer_6").exists())
+        self.run = run
+        self.complete_reviewers(roles=(1, 2, 3, 4))
+        self.call("freeze", run, ok=False)
+        self.assertFalse((run / "frozen").exists())
+        self.complete_reviewers(roles=roles)
+        self.call("freeze", run)
+        self.call("audit-packet", run)
+        (run / "audit/audit.md").write_text("# Synthetic audit\n\n" + FIXTURE)
+        self.call("synthesis-packet", run)
+        (run / "synthesis/synthesis.md").write_text("# Synthetic synthesis\n\n" + FIXTURE)
+        self.call("assemble", run)
+        report = (run / "output/parecer.md").read_text()
+        for role in roles:
+            self.assertIn(f"# Synthetic R{role}", report)
+
+    def test_emphases_must_match_reviewer_count(self):
+        config = self.make_config(4, emphases={"1": "a", "2": "b", "3": "c"})
+        self.call("prepare", self.pdf, self.root / "bad", "--config", config, ok=False)
+        self.assertFalse((self.root / "bad").exists())
+
+    def make_skill(self, name="checklist-sintetico"):
+        folder = self.root / name
+        folder.mkdir()
+        (folder / "SKILL.md").write_text(
+            "---\nname: checklist-sintetico\n---\n1. Item sintético A.\n2. Item sintético B.\n",
+            encoding="utf-8")
+        (folder / "exemplos.md").write_text("Exemplo sintético.", encoding="utf-8")
+        return folder
+
+    def test_reviewer_with_extra_skill(self):
+        skill = self.make_skill()
+        config = self.make_config(4)
+        data = json.loads(config.read_text(encoding="utf-8"))
+        data["reviewer_skills"] = {"4": [str(skill)]}
+        config.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+        run = self.root / "run_skill"
+        self.call("prepare", self.pdf, run, "--config", config)
+        packet = run / "packets/reviewer_4"
+        self.assertTrue((packet / "skills/checklist-sintetico/SKILL.md").is_file())
+        self.assertTrue((packet / "skills/checklist-sintetico/exemplos.md").is_file())
+        start = (packet / "START_HERE.md").read_text(encoding="utf-8")
+        self.assertIn("skills/checklist-sintetico/SKILL.md", start)
+        self.assertIn('"extra_skills": ["checklist-sintetico"]', start)
+        self.assertNotIn("{{", start)
+        self.assertFalse((run / "packets/reviewer_1/skills").exists())
+        record = json.loads((run / "run.json").read_text(encoding="utf-8"))
+        self.assertEqual(record["reviewer_skills"]["4"][0]["name"], "checklist-sintetico")
+        self.run = run
+        self.complete_reviewers(roles=(1, 2, 3, 4))
+        result = self.call("freeze", run, ok=False)
+        self.assertIn("extra skills", result.stderr)
+        self.assertFalse((run / "frozen").exists())
+        path = packet / "execution.json"
+        execution = json.loads(path.read_text())
+        execution["extra_skills"] = ["checklist-sintetico"]
+        path.write_text(json.dumps(execution))
+        self.call("freeze", run)
+
+    def test_extra_skill_without_skill_md_rejected(self):
+        folder = self.root / "sem-skill"
+        folder.mkdir()
+        config = self.make_config(3)
+        data = json.loads(config.read_text(encoding="utf-8"))
+        data["reviewer_skills"] = {"2": [str(folder)]}
+        config.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+        result = self.call("prepare", self.pdf, self.root / "bad_skill", "--config", config, ok=False)
+        self.assertIn("SKILL.md", result.stderr)
+        self.assertFalse((self.root / "bad_skill").exists())
+
+    def test_fewer_than_three_reviewers_rejected(self):
+        self.call("prepare", self.pdf, self.root / "two", "--config", self.make_config(2), ok=False)
+        self.assertFalse((self.root / "two").exists())
+
     def test_failed_isolation_declaration_blocks_freeze(self):
         self.complete_reviewers()
         path = self.run / "packets/reviewer_2/execution.json"

@@ -1,0 +1,3 @@
+# vendor/ files are pinned by SHA-256 in sources.lock.json: keep their bytes exact
+# (no CRLF conversion on Windows checkouts with core.autocrlf=true).
+vendor/** -text

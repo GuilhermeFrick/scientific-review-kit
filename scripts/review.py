@@ -14,7 +14,61 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-ROLES = (1, 2, 3)
+MIN_REVIEWERS = 3
+
+
+def roles_from(config: dict) -> tuple[int, ...]:
+    """Reviewer ids 1..N from the config; N >= 3 and one emphasis per reviewer."""
+    count = config.get("reviewer_count")
+    if not isinstance(count, int) or isinstance(count, bool) or count < MIN_REVIEWERS:
+        raise ValueError(f"reviewer_count must be an integer >= {MIN_REVIEWERS}")
+    roles = tuple(range(1, count + 1))
+    emphases = config.get("reviewer_emphases") or {}
+    expected = {str(role) for role in roles}
+    if set(emphases) != expected:
+        raise ValueError(f"reviewer_emphases must have exactly the keys {sorted(expected, key=int)}")
+    for key, text in emphases.items():
+        if not isinstance(text, str) or not text.strip():
+            raise ValueError(f"reviewer_emphases[{key}] is empty")
+    return roles
+
+
+def run_roles(run: Path) -> tuple[int, ...]:
+    return roles_from(read_json(run / "config.json"))
+
+
+def skills_from(config: dict, roles: tuple[int, ...]) -> dict[int, list[Path]]:
+    """Extra review skills per reviewer: {"4": ["skills/my-skill", "C:/abs/path/other"]}.
+
+    Relative paths are resolved from the kit root. Each folder must contain SKILL.md.
+    These skills are not pinned in sources.lock.json; their copies are hashed in run.json.
+    """
+    mapping = config.get("reviewer_skills") or {}
+    if not isinstance(mapping, dict):
+        raise ValueError("reviewer_skills must map reviewer ids to lists of skill folders")
+    valid = {str(role) for role in roles}
+    result = {}
+    for key, items in mapping.items():
+        if key not in valid:
+            raise ValueError(f"reviewer_skills[{key}]: there is no reviewer with this id")
+        if isinstance(items, str):
+            items = [items]
+        if not isinstance(items, list) or not items:
+            raise ValueError(f"reviewer_skills[{key}] must be a non-empty list of skill folders")
+        folders, names = [], set()
+        for item in items:
+            folder = Path(item).expanduser()
+            if not folder.is_absolute():
+                folder = ROOT / folder
+            folder = folder.resolve()
+            if not (folder / "SKILL.md").is_file():
+                raise ValueError(f"reviewer_skills[{key}]: SKILL.md not found in {folder}")
+            if folder.name in names:
+                raise ValueError(f"reviewer_skills[{key}]: two skills named {folder.name}")
+            names.add(folder.name)
+            folders.append(folder)
+        result[int(key)] = folders
+    return result
 
 
 def sha(path: Path) -> str:
@@ -108,8 +162,8 @@ def prepare(args):
     verify_sources()
     manuscript = args.manuscript.resolve()
     config = read_json(args.config)
-    if config.get("reviewer_count") != 3:
-        raise ValueError("This protocol requires exactly three isolated reviews")
+    roles = roles_from(config)
+    extra_skills = skills_from(config, roles)
     if config.get("review_context") != "author_presubmission":
         raise ValueError("This orchestration is scoped to author-authorized presubmission review")
     if config.get("authorization_basis") != "explicit_author_request":
@@ -146,7 +200,7 @@ def prepare(args):
         shutil.copyfile(ROOT / "templates/review.md", prompts / "review_template.md")
         shutil.copyfile(ROOT / "docs/ADAPTATIONS.md", prompts / "ADAPTATIONS.md")
         shutil.copyfile(ROOT / "THIRD_PARTY_NOTICES.md", prompts / "THIRD_PARTY_NOTICES.md")
-        for role in ROLES:
+        for role in roles:
             packet = run / "packets" / f"reviewer_{role}"
             packet.mkdir(parents=True)
             shutil.copytree(source, packet / "source")
@@ -157,6 +211,16 @@ def prepare(args):
             common = (prompts / "reviewer.md").read_text(encoding="utf-8")
             common = common.replace("{{REVIEWER_ID}}", str(role)).replace(
                 "{{EMPHASIS}}", config["reviewer_emphases"][str(role)])
+            folders = extra_skills.get(role, [])
+            if folders:
+                for folder in folders:
+                    shutil.copytree(folder, packet / "skills" / folder.name,
+                                    ignore=shutil.ignore_patterns(".git", "__pycache__", "*.pyc"))
+                block = (prompts / "reviewer_skills.md").read_text(encoding="utf-8")
+                block = block.replace("{{REVIEWER_ID}}", str(role)).replace(
+                    "{{SKILL_LIST}}", "\n".join(f"- `skills/{f.name}/SKILL.md`" for f in folders)).replace(
+                    "{{SKILL_NAMES}}", json.dumps([f.name for f in folders], ensure_ascii=False))
+                common = common.rstrip() + "\n\n" + block
             (packet / "START_HERE.md").write_text(common, encoding="utf-8")
         record = {
             "schema_version": 1, "created_at": now(), "original_filename": manuscript.name,
@@ -169,26 +233,32 @@ def prepare(args):
             "network_calls_by_this_script": False,
             "model_processing": "Not launched by this script. Record actual model/service in execution.json",
             "isolation": "Separate packets and required fresh contexts; not an OS security sandbox",
+            "reviewer_skills": {
+                str(role): [{"name": f.name, "source": str(f), "skill_md_sha256": sha(f / "SKILL.md")}
+                            for f in folders]
+                for role, folders in extra_skills.items()},
             "prepared_file_sha256": tree_hashes(run)
         }
         write_json(run / "run.json", record)
     except Exception:
         shutil.rmtree(run)
         raise
-    print(f"Prepared {page_count} pages and three packets in {run}")
+    print(f"Prepared {page_count} pages and {len(roles)} reviewer packets in {run}")
     if record["text_characters"] < page_count * 80:
         print("Low text extraction: inspect page images; OCR may be needed. No OCR was performed.")
 
 
 def freeze(args):
     run = args.run.resolve()
-    verify_run(run)
+    record = verify_run(run)
+    required_skills = record.get("reviewer_skills", {})
     destination = run / "frozen"
     if destination.exists():
         raise ValueError("Reviews already frozen; create a new run to revise the protocol or manuscript")
+    roles = run_roles(run)
     files = []
     executions = {}
-    for role in ROLES:
+    for role in roles:
         packet = run / "packets" / f"reviewer_{role}"
         review = packet / "review.md"
         require_text(review)
@@ -196,7 +266,12 @@ def freeze(args):
         if execution.get("reviewer_id") != role or execution.get("fresh_context") is not True:
             raise ValueError(f"Reviewer {role}: record a fresh context and the matching reviewer_id")
         if execution.get("other_reviews_seen") is not False:
-            raise ValueError(f"Reviewer {role}: isolation not attested; do not claim three independent reviews")
+            raise ValueError(f"Reviewer {role}: isolation not attested; do not claim independent reviews")
+        required = {s["name"] for s in required_skills.get(str(role), [])}
+        missing = required - set(execution.get("extra_skills") or [])
+        if missing:
+            raise ValueError(f"Reviewer {role}: extra skills not declared as applied in execution.json: "
+                             f"{sorted(missing)}")
         executions[str(role)] = execution
         files.extend([review, packet / "execution.json"])
     destination.mkdir()
@@ -210,7 +285,7 @@ def freeze(args):
         "frozen_at": now(), "isolation_note": "Reviewer declarations, not an independent attestation",
         "original_review_sha256": originals, "frozen_file_sha256": tree_hashes(destination),
         "executions": executions})
-    print(f"Frozen three reviews with SHA-256 hashes: {destination}")
+    print(f"Frozen {len(roles)} reviews with SHA-256 hashes: {destination}")
 
 
 def stage_packet(args, kind):
@@ -248,7 +323,7 @@ def assemble(args):
     output.mkdir(exist_ok=True)
     parts = [synthesis, "# Auditoria posterior aos pareceres\n\n" + audit,
              "# Apêndices\n\nLeituras assistidas por IA, preservadas após congelamento."]
-    for role in ROLES:
+    for role in run_roles(run):
         parts.append(require_text(run / f"frozen/reviewer_{role}.md"))
     write_exclusive(output / "parecer.md", "\n\n---\n\n".join(parts) + "\n")
     write_json(output / "provenance.json", {
@@ -265,7 +340,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("verify-sources", help="Check every pinned upstream file")
-    prep = sub.add_parser("prepare", help="Create immutable inputs and three reviewer packets")
+    prep = sub.add_parser("prepare", help="Create immutable inputs and one packet per reviewer (reviewer_count in the config)")
     prep.add_argument("manuscript", type=Path)
     prep.add_argument("run", type=Path)
     prep.add_argument("--config", type=Path, default=ROOT / "config/ieee-general.json")

@@ -2,7 +2,7 @@
 
 Faça uma avaliação integral do manuscrito neste pacote, em português, conforme `config.json`. Sua ênfase é: {{EMPHASIS}} Todos os avaliadores cobrem todos os critérios; a ênfase não restringe a evidência recebida.
 
-Você está em um contexto novo. Trabalhe somente com este pacote. Não leia pareceres antigos, diretórios irmãos, histórico da conversa original ou uma síntese. Não use ferramentas de memória. Não faça buscas externas nesta etapa. Não lance outros avaliadores. O coordenador fará a comparação depois que três relatórios estiverem congelados.
+Você está em um contexto novo. Trabalhe somente com este pacote. Não leia pareceres antigos, diretórios irmãos, histórico da conversa original ou uma síntese. Não use ferramentas de memória. Não faça buscas externas nesta etapa. Não lance outros avaliadores. O coordenador fará a comparação depois que todos os relatórios estiverem congelados.
 
 ## Materiais a ler
 

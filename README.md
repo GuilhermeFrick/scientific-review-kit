@@ -90,6 +90,10 @@ python scripts/review.py check runs/artigo-v1
 
 O resultado estará em **`runs/artigo-v1/output/parecer.md`**, acompanhado de `provenance.json`. A montagem preserva os três pareceres, acrescenta a auditoria e coloca a síntese primeiro. Para PDF, use seu editor Markdown ou peça a conversão à ferramenta escolhida, conferindo a paginação e a renderização antes de compartilhar.
 
+## Mais revisores ou revisores com skills próprias
+
+O número de revisores vem de `reviewer_count` na configuração (três por padrão, no mínimo três), com uma ênfase por revisor em `reviewer_emphases`. Uma skill de revisão escrita por alguém, com itens específicos, entra no pipeline pelo campo `reviewer_skills`, que a liga a um revisor: o `prepare` copia a skill para o pacote dele, o parecer ganha uma tabela com cada item da skill e o `freeze` confere se ela foi aplicada. O passo a passo está em **`docs/MAIS-REVISORES.md`**.
+
 ## Um único pedido ao agente coordenador
 
 Se a plataforma tiver execução de comandos e subagentes com contexto novo, você pode abrir este repositório e pedir:
